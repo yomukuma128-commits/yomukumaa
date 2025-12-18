@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>よむくま会ホームページ</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  body {
+    font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  }
+</style>
+</head>
+
+<body class="bg-[#fafafa] text-gray-700 min-h-screen flex flex-col">
+
+<!-- ================= ヘッダー ================= -->
+<header class="bg-[rgb(0,130,90)] text-white px-4 py-4 flex items-center shadow-sm">
+  <button onclick="toggleMenu()" class="text-2xl mr-4">☰</button>
+  <h1 class="text-2xl font-bold">よむくま会ホームページ</h1>
+</header>
+
+<!-- ================= メニュー ================= -->
+<nav id="menu" class="hidden bg-emerald-900 text-white px-4 py-4">
+  <button onclick="showPage('schedule')" class="block py-2 hover:underline">スケジュール</button>
+  <button onclick="showPage('blog')" class="block py-2 hover:underline">ブログとニュース</button>
+  <button onclick="showPage('character')" class="block py-2 hover:underline">キャラクター紹介</button>
+</nav>
+
+<!-- ================= メイン ================= -->
+<main class="flex-grow px-4 py-8 max-w-5xl mx-auto w-full space-y-10">
+
+<!-- ===== スケジュール ===== -->
+<section id="schedule" class="page bg-white rounded-2xl p-6 shadow-sm">
+  <h2 class="text-2xl font-bold mb-2">スケジュール</h2>
+  <p class="mb-4 text-gray-600">
+    情報メディアセンターのスケジュールはこちらからご確認ください。
+  </p>
+
+  <iframe
+    src="https://calendar.google.com/calendar/embed?src=yomukuma.128@gmail.com&ctz=Asia%2FTokyo"
+    class="w-full h-[700px] border rounded-xl bg-white">
+  </iframe>
+</section>
+
+<!-- ===== ブログ ===== -->
+<section id="blog" class="page hidden bg-white rounded-2xl p-6 shadow-sm">
+  <h2 class="text-2xl font-bold mb-2">ブログとニュース</h2>
+  <p class="mb-4 text-gray-600">
+    情報メディアセンターからのお知らせなどを掲載しています。
+  </p>
+
+  <iframe
+    src="https://yomukumkai.blogspot.com/"
+    class="w-full h-[700px] border rounded-xl bg-white">
+  </iframe>
+</section>
+
+<!-- ===== キャラクター ===== -->
+<section id="character" class="page hidden bg-white rounded-2xl p-6 shadow-sm">
+  <h2 class="text-2xl font-bold mb-2">キャラクター紹介</h2>
+  <p class="mb-6 text-gray-600">
+    よむくま会の仲間たちを紹介します。
+  </p>
+
+  <!-- 共通スタイル -->
+  <div class="space-y-6">
+
+    <div class="flex gap-4 items-start">
+      <img src="https://photos.app.goo.gl/uBNPQwbbxb39j9ADA"
+           class="w-[23%] max-w-[140px] aspect-[23/42] object-cover rounded-xl bg-gray-100">
+      <p class="leading-relaxed">
+        <strong>よむくま</strong><br>
+        本が大好きな、よむくま会のマスコット。
+      </p>
+    </div>
+
+    <div class="flex gap-4 items-start">
+      <img src="https://photos.app.goo.gl/HjZXU9Xz3BCqhmnv6"
+           class="w-[23%] max-w-[140px] aspect-[23/42] object-cover rounded-xl bg-gray-100">
+      <p class="leading-relaxed">
+        <strong>よむッピ</strong><br>
+        明るく元気な、みんなのムードメーカー。
+      </p>
+    </div>
+
+    <div class="flex gap-4 items-start">
+      <img src="https://photos.app.goo.gl/uW6UySyVPzXQtn727"
+           class="w-[23%] max-w-[140px] aspect-[23/42] object-cover rounded-xl bg-gray-100">
+      <p class="leading-relaxed">
+        <strong>カエルくん</strong><br>
+        静かに見守る、落ち着いた存在。
+      </p>
+    </div>
+
+    <div class="flex gap-4 items-start">
+      <img src="https://photos.app.goo.gl/mk1Z7EVGgEbhgLhq7"
+           class="w-[23%] max-w-[140px] aspect-[23/42] object-cover rounded-xl bg-gray-100">
+      <p class="leading-relaxed">
+        <strong>分類くん</strong><br>
+        本の整理が得意な、しっかり者。
+      </p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ================= フッター ================= -->
+<footer class="bg-[rgb(0,130,90)] text-white px-4 py-4 flex justify-between items-start text-sm">
+  <div class="font-bold">
+    よむくま会ホームページ
+  </div>
+  <div class="text-right">
+    <a href="https://www.higashifukuoka.ed.jp/" class="block underline">
+      東福岡学園ホームページ
+    </a>
+    <a href="https://higashifukuoka.opac.jp/opac/Top" class="block underline">
+      情報メディアセンター蔵書検索サービス
+    </a>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("menu").classList.toggle("hidden");
+}
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  document.getElementById("menu").classList.add("hidden");
+}
+
+showPage("schedule");
+</script>
+
+</body>
+</html>
